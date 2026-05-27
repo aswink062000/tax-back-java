@@ -24,40 +24,46 @@ import java.util.List;
 
 @Controller
 public class IndexController {
+package cn.eli.vue.controller;
 
-	@Autowired
-	private TaxService taxService;
+import cn.eli.vue.api.CommonResult;
+import cn.eli.vue.entity.Tax;
+import cn.eli.vue.service.RedisService;
+import cn.eli.vue.service.TaxService;
+import org.apache.poi.hssf.usermodel.*;
+import org.apache.poi.hssf.util.HSSFColor;
+import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.util.CellRangeAddress;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
 
-	@Autowired
-	private RedisService redisService;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.List;
 
-	@RequestMapping("/example")
-	public String showUser() {
-		return "example";
-	}
+@Controller
+public class TaxController {
 
-	//@RequestMapping(value = "/calculate/{username}",method = RequestMethod.GET)
-	//public String showUserForAdmin(@PathVariable String username,Model model) {
-	//	System.out.println(username+"is working here now.");
-	//	List<User> users = userService.selectUsers(username);
-	//	model.addAttribute("user", users);
-		//return "calculate";
-	//	return "calculate";
-	//}
+    @Autowired
+    private TaxService taxService;
 
+    @Autowired
+    private RedisService redisService;
 
-		@RequestMapping(value = "/export",method = RequestMethod.POST)
-		@ResponseBody
-		//public CommonResult export(@RequestParam(value = "token",required = true)String token,HttpServletResponse response) throws IOException {
-		public CommonResult export(@RequestHeader("token")String token,HttpServletResponse response) throws IOException {
-		String username = redisService.get(token).toString();
-		List<Tax> users = taxService.selectUsers(username);
+    @RequestMapping(value = "/example", method = RequestMethod.GET)
+    public String showUser() {
+        return "example";
+    }
 
-		HSSFWorkbook wb = new HSSFWorkbook();
-
-		HSSFSheet sheet = wb.createSheet("当月员工工资情况");
-
-		HSSFRow row = null;
+    @RequestMapping(value = "/example", method = RequestMethod.POST)
+    public String showUserPost() {
+        return "example";
+    }
+}
 
 		row = sheet.createRow(0);//创建第一个单元格
 		row.setHeight((short) (26.25 * 20));
